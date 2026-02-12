@@ -81,4 +81,4 @@ For licensing details and proprietary extension model, see [docs/licensing.md](d
 
 ## Copyright
 
-Copyright (c) 2026 PlainSight Labs
+Copyright (c) 2026 PlainSight Lab
