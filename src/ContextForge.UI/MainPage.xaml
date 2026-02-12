@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ContextForge.UI.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label
+                Text="Context-Forge"
+                FontSize="32"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                Margin="0,40,0,20" />
+
+            <Label
+                Text="Semantic substrate for source code context"
+                FontSize="18"
+                HorizontalOptions="Center"
+                Margin="0,0,0,20" />
+
+            <Label
+                Text="Version 0.1.0"
+                FontSize="14"
+                HorizontalOptions="Center"
+                TextColor="{StaticResource Gray500}"
+                Margin="0,0,0,40" />
+
+            <Label
+                Text="This is a placeholder UI shell. Future versions will integrate with the Context-Forge Core native substrate."
+                FontSize="14"
+                HorizontalOptions="Center"
+                TextColor="{StaticResource Gray600}"
+                Margin="20,0,20,20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
