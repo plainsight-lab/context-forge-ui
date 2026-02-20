@@ -4,38 +4,21 @@
              x:Class="ContextForge.UI.MainPage"
              BackgroundColor="{StaticResource CfPaper}">
 
-    <!-- Three rows: top bar (44) | main content (*) | input bar (Auto) -->
-    <Grid RowDefinitions="44,*,Auto">
+    <!-- Three rows: nav bar (36) | main content (*) | input bar (Auto) -->
+    <!-- Identity (symbol, wordmark, session ID, status) lives in Window.TitleBar (App.xaml.cs). -->
+    <Grid RowDefinitions="36,*,Auto">
 
         <!-- ═══════════════════════════════════════════════════════
-             ROW 0 — TOP BAR
+             ROW 0 — NAV BAR
              Background: CfSurface1, bottom border: CfInkGhost 1px
+             Tabs are centered; left and right columns absorb flex space.
              ═══════════════════════════════════════════════════════ -->
         <Grid Grid.Row="0"
               BackgroundColor="{StaticResource CfSurface1}"
-              Padding="12,0"
-              ColumnDefinitions="*,Auto,Auto">
-
-            <!-- Left: registration symbol + wordmark + session ID -->
-            <HorizontalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="10">
-                <Image Source="cf_symbol.png"
-                       WidthRequest="18"
-                       HeightRequest="18"
-                       VerticalOptions="Center" />
-                <Label Text="Context&#x2011;Forge"
-                       FontFamily="CfDisplayMedium"
-                       FontSize="15"
-                       TextColor="{StaticResource CfInkPrimary}"
-                       VerticalOptions="Center" />
-                <Label Text="session · cf-a4f9b2 · 2026-02-19"
-                       FontFamily="CfMono"
-                       FontSize="11"
-                       TextColor="{StaticResource CfInkMuted}"
-                       VerticalOptions="Center" />
-            </HorizontalStackLayout>
+              ColumnDefinitions="*,Auto,*">
 
             <!-- Center: nav tabs — Research (active) | Simulate | Constraints | Trace -->
-            <HorizontalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2" Margin="0,0,20,0">
+            <HorizontalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                 <Border BackgroundColor="{StaticResource CfSurface2}"
                         Stroke="{StaticResource CfInkGhostBrush}"
                         StrokeThickness="0"
@@ -65,26 +48,12 @@
                        VerticalOptions="Center" />
             </HorizontalStackLayout>
 
-            <!-- Right: green status dot + label -->
-            <HorizontalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="6">
-                <BoxView WidthRequest="6"
-                         HeightRequest="6"
-                         CornerRadius="3"
-                         Color="{StaticResource CfVerdant}"
-                         VerticalOptions="Center" />
-                <Label Text="ready"
-                       FontFamily="CfMono"
-                       FontSize="11"
-                       TextColor="{StaticResource CfInkMuted}"
-                       VerticalOptions="Center" />
-            </HorizontalStackLayout>
+            <!-- Bottom border (1px ghost line) -->
+            <BoxView Grid.Column="0" Grid.ColumnSpan="3"
+                     HeightRequest="1"
+                     Color="{StaticResource CfInkGhost}"
+                     VerticalOptions="End" />
         </Grid>
-
-        <!-- Top bar bottom border (1px ghost line) -->
-        <BoxView Grid.Row="0"
-                 HeightRequest="1"
-                 Color="{StaticResource CfInkGhost}"
-                 VerticalOptions="End" />
 
         <!-- ═══════════════════════════════════════════════════════
              ROW 1 — THREE-COLUMN INSTRUMENT PANEL
