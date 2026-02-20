@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Context-Forge symbol — light mode (dark ink on light/transparent surface) -->
+<!-- © 2026 PlainSight Labs. All rights reserved. See docs/licensing.md. -->
+<svg width="200" height="200" viewBox="0 0 56 56" fill="none"
+     xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer circle -->
+  <circle cx="28" cy="28" r="22" stroke="#1A1612" stroke-width="1.5"/>
+  <!-- Inner circle -->
+  <circle cx="28" cy="28" r="8" stroke="#1A1612" stroke-width="1.5"/>
+  <!-- Crosshairs (terminate at inner circle) -->
+  <line x1="28" y1="2"  x2="28" y2="18" stroke="#1A1612" stroke-width="1.5"/>
+  <line x1="28" y1="38" x2="28" y2="54" stroke="#1A1612" stroke-width="1.5"/>
+  <line x1="2"  y1="28" x2="18" y2="28" stroke="#1A1612" stroke-width="1.5"/>
+  <line x1="38" y1="28" x2="54" y2="28" stroke="#1A1612" stroke-width="1.5"/>
+  <!-- Center dot — rust, unchanged across modes -->
+  <circle cx="28" cy="28" r="1.5" fill="#8B4513"/>
+</svg>
