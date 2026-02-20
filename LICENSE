@@ -174,3 +174,19 @@
       of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
+
+---
+
+Asset Exception
+
+The following files are excluded from the Apache License 2.0 and are
+© 2026 PlainSight Labs, all rights reserved:
+
+  src/ContextForge.UI/Resources/appicon.svg
+  src/ContextForge.UI/Resources/appiconfg.svg
+  src/ContextForge.UI/Resources/Images/cf_symbol.svg
+
+These assets constitute the Context-Forge logo and registration mark.
+They may not be used, reproduced, or distributed without explicit written
+permission from PlainSight Labs, except as required to build and run this
+software from source in unmodified form.

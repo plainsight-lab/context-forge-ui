@@ -38,6 +38,28 @@ Proprietary UI extensions (e.g., custom views, integrations) may be distributed 
 - Extensions may be proprietary
 - Extensions do not require modification of core UI source
 
+## Brand Assets
+
+The Context-Forge logo and registration mark are reserved.
+
+The following files are **excluded from the Apache 2.0 license** and are © 2026 PlainSight Labs, all rights reserved:
+
+- `src/ContextForge.UI/Resources/appicon.svg`
+- `src/ContextForge.UI/Resources/appiconfg.svg`
+- `src/ContextForge.UI/Resources/Images/cf_symbol.svg`
+
+These assets may not be used, reproduced, or distributed without explicit written permission from PlainSight Labs, except as required to build and run this software from source in unmodified form.
+
+The full reservation is stated in the `LICENSE` file under "Asset Exception".
+
+## Brand Documentation
+
+The Context-Forge brand guide (`docs/brand-guide.md`) is licensed under:
+
+**Creative Commons Attribution 4.0 International (CC BY 4.0)**
+
+You may share and adapt it provided that proper attribution is given and modifications are clearly indicated. Note that the logo assets described within the brand guide are separately reserved as stated above — the CC BY 4.0 license covers the written documentation only, not the mark itself.
+
 ## Rationale
 
 The open-core Apache 2.0 model:

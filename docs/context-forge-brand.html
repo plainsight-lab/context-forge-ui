@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Context-Forge — Brand Identity Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CONTEXT-FORGE DESIGN TOKENS
+   Single source of truth. Every surface inherits from here.
+   ============================================================ */
+
+:root {
+  /* --- Color: Base Surfaces --- */
+  --cf-paper:        #F5F0E8;   /* primary background — warm parchment */
+  --cf-surface-1:    #EDE8DC;   /* slightly recessed panel */
+  --cf-surface-2:    #E4DDD0;   /* deeper panel, input wells */
+  --cf-surface-3:    #D8D0C4;   /* borders, dividers */
+
+  /* --- Color: Ink --- */
+  --cf-ink-primary:  #1A1612;   /* primary text — dark warm brown-black */
+  --cf-ink-secondary:#4A4540;   /* secondary text — mid brown */
+  --cf-ink-muted:    #8A8070;   /* annotations, labels — quiet warm gray */
+  --cf-ink-ghost:    #B8AFA0;   /* structural lines, rules */
+
+  /* --- Color: Accents --- */
+  --cf-rust:         #8B4513;   /* constraint / warning / attention — sienna */
+  --cf-rust-soft:    #A0522D55; /* rust at low opacity for backgrounds */
+  --cf-navy:         #2E4057;   /* simulation / hypothesis / counterfactual */
+  --cf-navy-soft:    #2E405722; /* navy at low opacity for backgrounds */
+  --cf-verdant:      #3D5A3E;   /* validated / confirmed — muted institutional green */
+  --cf-verdant-soft: #3D5A3E22;
+
+  /* --- Typography --- */
+  --cf-font-display: 'Playfair Display', Georgia, serif;
+  --cf-font-body:    'Spectral', Georgia, serif;
+  --cf-font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+  /* --- Type Scale --- */
+  --cf-text-xs:   0.6875rem;  /* 11px — registration labels */
+  --cf-text-sm:   0.8125rem;  /* 13px — annotations */
+  --cf-text-base: 1rem;       /* 16px — body */
+  --cf-text-md:   1.125rem;   /* 18px — lead */
+  --cf-text-lg:   1.375rem;   /* 22px — section headers */
+  --cf-text-xl:   1.875rem;   /* 30px — display small */
+  --cf-text-2xl:  2.5rem;     /* 40px — wordmark */
+
+  /* --- Spacing --- */
+  --cf-space-1:  0.25rem;
+  --cf-space-2:  0.5rem;
+  --cf-space-3:  0.75rem;
+  --cf-space-4:  1rem;
+  --cf-space-5:  1.5rem;
+  --cf-space-6:  2rem;
+  --cf-space-8:  3rem;
+  --cf-space-10: 4rem;
+
+  /* --- Motion --- */
+  --cf-transition-fast:   150ms ease;
+  --cf-transition-base:   250ms ease;
+  --cf-transition-slow:   400ms ease;
+
+  /* --- Structure --- */
+  --cf-radius-sm: 2px;
+  --cf-radius-base: 3px;
+  --cf-rule: 1px solid var(--cf-ink-ghost);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--cf-paper);
+  color: var(--cf-ink-primary);
+  font-family: var(--cf-font-body);
+  font-size: var(--cf-text-base);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   BRAND REFERENCE PAGE LAYOUT
+   ============================================================ */
+
+.reference-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--cf-space-8) var(--cf-space-6);
+}
+
+.reference-section {
+  margin-bottom: var(--cf-space-10);
+  padding-bottom: var(--cf-space-8);
+  border-bottom: var(--cf-rule);
+}
+
+.reference-section:last-child {
+  border-bottom: none;
+}
+
+.reference-label {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cf-ink-muted);
+  margin-bottom: var(--cf-space-5);
+}
+
+/* ============================================================
+   WORDMARK & SYMBOL
+   ============================================================ */
+
+.wordmark-area {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-8);
+  flex-wrap: wrap;
+}
+
+/* Registration mark — the symbol */
+.cf-symbol {
+  width: 56px;
+  height: 56px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.cf-symbol svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cf-wordmark {
+  font-family: var(--cf-font-display);
+  font-size: var(--cf-text-2xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--cf-ink-primary);
+  line-height: 1;
+}
+
+.cf-wordmark .hyphen {
+  color: var(--cf-rust);
+  font-weight: 400;
+}
+
+.cf-tagline {
+  font-family: var(--cf-font-body);
+  font-size: var(--cf-text-sm);
+  font-style: italic;
+  color: var(--cf-ink-muted);
+  margin-top: var(--cf-space-2);
+  letter-spacing: 0.01em;
+}
+
+/* Symbol variants */
+.symbol-variants {
+  display: flex;
+  gap: var(--cf-space-6);
+  align-items: center;
+  margin-top: var(--cf-space-5);
+}
+
+.symbol-variant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cf-space-2);
+}
+
+.symbol-variant-label {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+}
+
+/* ============================================================
+   COLOR PALETTE
+   ============================================================ */
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--cf-space-3);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--cf-radius-base);
+  border: 1px solid var(--cf-ink-ghost);
+}
+
+.swatch-color {
+  height: 64px;
+}
+
+.swatch-info {
+  padding: var(--cf-space-2) var(--cf-space-3);
+  background: var(--cf-surface-1);
+}
+
+.swatch-name {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  font-weight: 500;
+  color: var(--cf-ink-secondary);
+  display: block;
+}
+
+.swatch-value {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  display: block;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   TYPOGRAPHY SCALE
+   ============================================================ */
+
+.type-specimen > * + * {
+  margin-top: var(--cf-space-4);
+  padding-top: var(--cf-space-4);
+  border-top: var(--cf-rule);
+}
+
+.type-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--cf-space-4);
+  align-items: baseline;
+}
+
+.type-meta {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  line-height: 1.8;
+}
+
+/* ============================================================
+   UI COMPONENTS
+   ============================================================ */
+
+.components-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--cf-space-5);
+}
+
+/* Tag / Label chip */
+.cf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: var(--cf-radius-sm);
+  border: 1px solid currentColor;
+}
+
+.cf-tag.neutral  { color: var(--cf-ink-muted); border-color: var(--cf-ink-ghost); background: transparent; }
+.cf-tag.constraint { color: var(--cf-rust); border-color: var(--cf-rust); background: var(--cf-rust-soft); }
+.cf-tag.hypothesis { color: var(--cf-navy); border-color: var(--cf-navy); background: var(--cf-navy-soft); }
+.cf-tag.validated  { color: var(--cf-verdant); border-color: var(--cf-verdant); background: var(--cf-verdant-soft); }
+
+/* Dot indicator */
+.cf-tag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Input / Text Area */
+.cf-input-label {
+  display: block;
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--cf-space-2);
+}
+
+.cf-input {
+  width: 100%;
+  background: var(--cf-surface-2);
+  border: 1px solid var(--cf-surface-3);
+  border-radius: var(--cf-radius-base);
+  padding: var(--cf-space-3) var(--cf-space-4);
+  font-family: var(--cf-font-body);
+  font-size: var(--cf-text-base);
+  color: var(--cf-ink-primary);
+  outline: none;
+  transition: border-color var(--cf-transition-fast);
+  resize: vertical;
+}
+
+.cf-input:focus {
+  border-color: var(--cf-ink-secondary);
+  background: var(--cf-surface-1);
+}
+
+/* Button */
+.cf-btn {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: var(--cf-space-3) var(--cf-space-5);
+  border-radius: var(--cf-radius-base);
+  border: 1px solid;
+  cursor: pointer;
+  transition: background var(--cf-transition-fast), color var(--cf-transition-fast);
+}
+
+.cf-btn.primary {
+  background: var(--cf-ink-primary);
+  color: var(--cf-paper);
+  border-color: var(--cf-ink-primary);
+}
+
+.cf-btn.primary:hover {
+  background: var(--cf-ink-secondary);
+  border-color: var(--cf-ink-secondary);
+}
+
+.cf-btn.secondary {
+  background: transparent;
+  color: var(--cf-ink-secondary);
+  border-color: var(--cf-surface-3);
+}
+
+.cf-btn.secondary:hover {
+  background: var(--cf-surface-2);
+}
+
+.cf-btn.ghost {
+  background: transparent;
+  color: var(--cf-ink-muted);
+  border-color: transparent;
+  padding-left: var(--cf-space-2);
+  padding-right: var(--cf-space-2);
+}
+
+.cf-btn.ghost:hover {
+  color: var(--cf-ink-secondary);
+}
+
+/* Confidence bar */
+.cf-confidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+
+.cf-confidence-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cf-confidence-label {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cf-confidence-value {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-secondary);
+}
+
+.cf-confidence-track {
+  height: 3px;
+  background: var(--cf-surface-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.cf-confidence-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--cf-ink-secondary);
+  transition: width var(--cf-transition-slow);
+}
+
+.cf-confidence-fill.contested { background: var(--cf-rust); }
+.cf-confidence-fill.hypothesis { background: var(--cf-navy); }
+
+/* Annotation callout */
+.cf-annotation {
+  display: flex;
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-3) var(--cf-space-4);
+  border-radius: var(--cf-radius-base);
+  border-left: 2px solid;
+  font-size: var(--cf-text-sm);
+  line-height: 1.5;
+}
+
+.cf-annotation.assumption {
+  background: var(--cf-navy-soft);
+  border-color: var(--cf-navy);
+  color: var(--cf-ink-secondary);
+}
+
+.cf-annotation.constraint-note {
+  background: var(--cf-rust-soft);
+  border-color: var(--cf-rust);
+  color: var(--cf-ink-secondary);
+}
+
+.cf-annotation .annotation-type {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cf-annotation.assumption .annotation-type { color: var(--cf-navy); }
+.cf-annotation.constraint-note .annotation-type { color: var(--cf-rust); }
+
+/* ============================================================
+   INTERFACE MOCKUP — THREE-COLUMN INSTRUMENT PANEL
+   ============================================================ */
+
+.mockup-shell {
+  background: var(--cf-paper);
+  border: 1px solid var(--cf-surface-3);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(26,22,18,0.08), 0 1px 4px rgba(26,22,18,0.06);
+}
+
+/* Top bar */
+.mockup-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--cf-space-4);
+  height: 44px;
+  background: var(--cf-surface-1);
+  border-bottom: var(--cf-rule);
+}
+
+.mockup-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-4);
+}
+
+.mockup-session-id {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.mockup-topbar-nav {
+  display: flex;
+  gap: var(--cf-space-1);
+}
+
+.mockup-nav-item {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  padding: var(--cf-space-1) var(--cf-space-3);
+  border-radius: var(--cf-radius-sm);
+  cursor: pointer;
+  transition: background var(--cf-transition-fast), color var(--cf-transition-fast);
+  letter-spacing: 0.04em;
+}
+
+.mockup-nav-item:hover,
+.mockup-nav-item.active {
+  color: var(--cf-ink-secondary);
+  background: var(--cf-surface-2);
+}
+
+.mockup-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cf-verdant);
+}
+
+.status-label {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Three-column layout */
+.mockup-body {
+  display: grid;
+  grid-template-columns: 240px 1fr 220px;
+  height: 600px;
+}
+
+/* Left column — Inputs / Constraints */
+.mockup-left {
+  background: var(--cf-surface-1);
+  border-right: var(--cf-rule);
+  padding: var(--cf-space-4);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-5);
+}
+
+.panel-section-label {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cf-ink-muted);
+  padding-bottom: var(--cf-space-2);
+  border-bottom: var(--cf-rule);
+  margin-bottom: var(--cf-space-3);
+}
+
+.input-item {
+  font-size: var(--cf-text-sm);
+  color: var(--cf-ink-secondary);
+  line-height: 1.5;
+  font-family: var(--cf-font-body);
+  font-style: italic;
+  padding: var(--cf-space-2) 0;
+  border-bottom: 1px solid var(--cf-surface-3);
+}
+
+.constraint-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-1);
+  padding: var(--cf-space-2) var(--cf-space-3);
+  background: var(--cf-rust-soft);
+  border-left: 2px solid var(--cf-rust);
+  border-radius: 0 var(--cf-radius-sm) var(--cf-radius-sm) 0;
+  margin-bottom: var(--cf-space-2);
+}
+
+.constraint-item-label {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-rust);
+  letter-spacing: 0.06em;
+}
+
+.constraint-item-value {
+  font-size: var(--cf-text-sm);
+  color: var(--cf-ink-secondary);
+}
+
+.scope-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-2) 0;
+  font-size: var(--cf-text-sm);
+  color: var(--cf-ink-secondary);
+  border-bottom: 1px solid var(--cf-surface-3);
+}
+
+.scope-bullet {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cf-ink-muted);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+/* Center column — Reasoning surface */
+.mockup-center {
+  padding: var(--cf-space-5) var(--cf-space-6);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-5);
+}
+
+.reasoning-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+}
+
+.reasoning-block-header {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+}
+
+.reasoning-block-title {
+  font-family: var(--cf-font-display);
+  font-size: var(--cf-text-lg);
+  font-weight: 500;
+  color: var(--cf-ink-primary);
+  line-height: 1.3;
+}
+
+.reasoning-body {
+  font-family: var(--cf-font-body);
+  font-size: var(--cf-text-base);
+  color: var(--cf-ink-secondary);
+  line-height: 1.75;
+}
+
+.reasoning-body p + p {
+  margin-top: var(--cf-space-3);
+}
+
+/* Simulation branch */
+.simulation-branch {
+  background: var(--cf-navy-soft);
+  border-left: 2px solid var(--cf-navy);
+  border-radius: 0 var(--cf-radius-base) var(--cf-radius-base) 0;
+  padding: var(--cf-space-3) var(--cf-space-4);
+  margin: var(--cf-space-2) 0;
+}
+
+.simulation-branch-label {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-navy);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--cf-space-2);
+}
+
+.simulation-branch-content {
+  font-size: var(--cf-text-sm);
+  color: var(--cf-ink-secondary);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* Assumption surfaced inline */
+.assumption-inline {
+  display: inline;
+  background: var(--cf-navy-soft);
+  border-bottom: 1px solid var(--cf-navy);
+  color: var(--cf-ink-secondary);
+  cursor: default;
+  padding: 0 2px;
+}
+
+/* Input area at bottom */
+.mockup-input-area {
+  border-top: var(--cf-rule);
+  background: var(--cf-surface-1);
+  padding: var(--cf-space-3) var(--cf-space-6);
+  display: flex;
+  gap: var(--cf-space-3);
+  align-items: flex-end;
+}
+
+.mockup-input-field {
+  flex: 1;
+  background: var(--cf-surface-2);
+  border: 1px solid var(--cf-surface-3);
+  border-radius: var(--cf-radius-base);
+  padding: var(--cf-space-3) var(--cf-space-4);
+  font-family: var(--cf-font-body);
+  font-size: var(--cf-text-sm);
+  color: var(--cf-ink-primary);
+  outline: none;
+  resize: none;
+  height: 72px;
+}
+
+.mockup-input-field::placeholder {
+  color: var(--cf-ink-ghost);
+  font-style: italic;
+}
+
+.mockup-input-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+  align-items: flex-end;
+}
+
+/* Right column — Provenance / Trace */
+.mockup-right {
+  background: var(--cf-surface-1);
+  border-left: var(--cf-rule);
+  padding: var(--cf-space-4);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-5);
+}
+
+.trace-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-1);
+  padding-bottom: var(--cf-space-3);
+  border-bottom: 1px solid var(--cf-surface-3);
+}
+
+.trace-entry:last-child { border-bottom: none; }
+
+.trace-type {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trace-value {
+  font-size: var(--cf-text-sm);
+  color: var(--cf-ink-secondary);
+  line-height: 1.5;
+}
+
+.trace-value.contested {
+  color: var(--cf-rust);
+}
+
+.trace-value.hypothesis {
+  color: var(--cf-navy);
+}
+
+/* Bottom bar of mockup */
+.mockup-bottombar {
+  grid-column: 1 / -1;
+}
+
+/* The full mockup structure */
+.mockup-columns {
+  display: contents;
+}
+
+/* ============================================================
+   MOTION REFERENCE
+   ============================================================ */
+
+.motion-examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--cf-space-4);
+}
+
+.motion-card {
+  background: var(--cf-surface-1);
+  border: 1px solid var(--cf-surface-3);
+  border-radius: var(--cf-radius-base);
+  padding: var(--cf-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-3);
+}
+
+.motion-card-title {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.motion-card-spec {
+  font-size: var(--cf-text-sm);
+  color: var(--cf-ink-secondary);
+  line-height: 1.6;
+}
+
+.motion-card-example {
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+/* Fade demo */
+.fade-demo {
+  height: 8px;
+  width: 80%;
+  background: var(--cf-ink-ghost);
+  border-radius: 2px;
+  animation: fadeReveal 2s ease infinite alternate;
+}
+
+@keyframes fadeReveal {
+  0% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+/* Typewriter demo */
+.typewriter-demo {
+  font-family: var(--cf-font-body);
+  font-size: var(--cf-text-sm);
+  color: var(--cf-ink-secondary);
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: typewriter 3s steps(28) infinite;
+}
+
+@keyframes typewriter {
+  0%, 10% { width: 0; }
+  60%, 90% { width: 220px; }
+  100% { width: 0; }
+}
+
+/* State transition demo */
+.state-demo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--cf-radius-base);
+  background: var(--cf-surface-3);
+  animation: stateChange 3s ease infinite;
+}
+
+@keyframes stateChange {
+  0%, 30% { background: var(--cf-surface-3); }
+  50%, 80% { background: var(--cf-navy-soft); border: 1px solid var(--cf-navy); }
+  100% { background: var(--cf-surface-3); }
+}
+
+/* ============================================================
+   PAGE STRUCTURE — REFERENCE DOC ITSELF
+   ============================================================ */
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--cf-space-10);
+  padding-bottom: var(--cf-space-6);
+  border-bottom: 2px solid var(--cf-ink-ghost);
+}
+
+.page-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+
+.page-doc-type {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cf-ink-muted);
+}
+
+.page-title {
+  font-family: var(--cf-font-display);
+  font-size: var(--cf-text-xl);
+  font-weight: 500;
+  color: var(--cf-ink-primary);
+  line-height: 1.2;
+}
+
+.page-meta {
+  font-family: var(--cf-font-mono);
+  font-size: var(--cf-text-xs);
+  color: var(--cf-ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.components-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+}
+
+.components-row {
+  display: flex;
+  gap: var(--cf-space-3);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Divider rule used as section within components */
+.cf-divider {
+  height: 1px;
+  background: var(--cf-ink-ghost);
+  margin: var(--cf-space-4) 0;
+}
+
+</style>
+</head>
+
+<body>
+<div class="reference-page">
+
+  <!-- ======== PAGE HEADER ======== -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <span class="page-doc-type">Brand Identity Reference</span>
+      <h1 class="page-title">Context-Forge</h1>
+      <span class="page-meta">v0.1 — February 2026 — PlainSight Labs</span>
+    </div>
+    <div style="text-align:right;">
+      <span class="cf-tag neutral">Internal</span>
+    </div>
+  </div>
+
+  <!-- ======== 1. WORDMARK & SYMBOL ======== -->
+  <div class="reference-section">
+    <div class="reference-label">01 — Wordmark &amp; Symbol</div>
+
+    <div class="wordmark-area">
+
+      <!-- Primary lockup -->
+      <div>
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <!-- Registration mark SVG -->
+          <div class="cf-symbol">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer circle -->
+              <circle cx="28" cy="28" r="22" stroke="#1A1612" stroke-width="1"/>
+              <!-- Inner circle -->
+              <circle cx="28" cy="28" r="8" stroke="#1A1612" stroke-width="1"/>
+              <!-- Crosshairs -->
+              <line x1="28" y1="2" x2="28" y2="18" stroke="#1A1612" stroke-width="1"/>
+              <line x1="28" y1="38" x2="28" y2="54" stroke="#1A1612" stroke-width="1"/>
+              <line x1="2" y1="28" x2="18" y2="28" stroke="#1A1612" stroke-width="1"/>
+              <line x1="38" y1="28" x2="54" y2="28" stroke="#1A1612" stroke-width="1"/>
+              <!-- Center dot -->
+              <circle cx="28" cy="28" r="1.5" fill="#8B4513"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="cf-wordmark">Context<span class="hyphen">&#8209;</span>Forge</div>
+            <div class="cf-tagline">Structured research instrument for high-stakes reasoning</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Symbol notes -->
+    <div style="margin-top: var(--cf-space-6);">
+      <div class="symbol-variants">
+        <!-- Symbol only -->
+        <div class="symbol-variant">
+          <svg width="40" height="40" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="22" stroke="#1A1612" stroke-width="1"/>
+            <circle cx="28" cy="28" r="8" stroke="#1A1612" stroke-width="1"/>
+            <line x1="28" y1="2" x2="28" y2="18" stroke="#1A1612" stroke-width="1"/>
+            <line x1="28" y1="38" x2="28" y2="54" stroke="#1A1612" stroke-width="1"/>
+            <line x1="2" y1="28" x2="18" y2="28" stroke="#1A1612" stroke-width="1"/>
+            <line x1="38" y1="28" x2="54" y2="28" stroke="#1A1612" stroke-width="1"/>
+            <circle cx="28" cy="28" r="1.5" fill="#8B4513"/>
+          </svg>
+          <span class="symbol-variant-label">40px</span>
+        </div>
+
+        <div class="symbol-variant">
+          <svg width="24" height="24" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="22" stroke="#1A1612" stroke-width="1.5"/>
+            <circle cx="28" cy="28" r="8" stroke="#1A1612" stroke-width="1.5"/>
+            <line x1="28" y1="2" x2="28" y2="18" stroke="#1A1612" stroke-width="1.5"/>
+            <line x1="28" y1="38" x2="28" y2="54" stroke="#1A1612" stroke-width="1.5"/>
+            <line x1="2" y1="28" x2="18" y2="28" stroke="#1A1612" stroke-width="1.5"/>
+            <line x1="38" y1="28" x2="54" y2="28" stroke="#1A1612" stroke-width="1.5"/>
+            <circle cx="28" cy="28" r="1.5" fill="#8B4513"/>
+          </svg>
+          <span class="symbol-variant-label">24px</span>
+        </div>
+
+        <div class="symbol-variant">
+          <svg width="16" height="16" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="22" stroke="#1A1612" stroke-width="2"/>
+            <circle cx="28" cy="28" r="8" stroke="#1A1612" stroke-width="2"/>
+            <line x1="28" y1="2" x2="28" y2="18" stroke="#1A1612" stroke-width="2"/>
+            <line x1="28" y1="38" x2="28" y2="54" stroke="#1A1612" stroke-width="2"/>
+            <line x1="2" y1="28" x2="18" y2="28" stroke="#1A1612" stroke-width="2"/>
+            <line x1="38" y1="28" x2="54" y2="28" stroke="#1A1612" stroke-width="2"/>
+            <circle cx="28" cy="28" r="2" fill="#8B4513"/>
+          </svg>
+          <span class="symbol-variant-label">16px</span>
+        </div>
+
+        <!-- Inverted / dark surface -->
+        <div class="symbol-variant">
+          <div style="background: #1A1612; padding: 8px; border-radius: 4px;">
+            <svg width="40" height="40" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="22" stroke="#F5F0E8" stroke-width="1"/>
+              <circle cx="28" cy="28" r="8" stroke="#F5F0E8" stroke-width="1"/>
+              <line x1="28" y1="2" x2="28" y2="18" stroke="#F5F0E8" stroke-width="1"/>
+              <line x1="28" y1="38" x2="28" y2="54" stroke="#F5F0E8" stroke-width="1"/>
+              <line x1="2" y1="28" x2="18" y2="28" stroke="#F5F0E8" stroke-width="1"/>
+              <line x1="38" y1="28" x2="54" y2="28" stroke="#F5F0E8" stroke-width="1"/>
+              <circle cx="28" cy="28" r="1.5" fill="#8B4513"/>
+            </svg>
+          </div>
+          <span class="symbol-variant-label">on dark</span>
+        </div>
+
+      </div>
+
+      <p style="margin-top: var(--cf-space-4); font-size: var(--cf-text-sm); color: var(--cf-ink-muted); font-style: italic; max-width: 480px;">
+        Symbol: cartographic registration mark. Communicates calibration against a fixed reference frame — not exploration, measurement. The rust center dot is the only color element; it grounds the mark.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======== 2. COLOR SYSTEM ======== -->
+  <div class="reference-section">
+    <div class="reference-label">02 — Color System</div>
+
+    <div style="margin-bottom: var(--cf-space-4);">
+      <p style="font-size: var(--cf-text-sm); color: var(--cf-ink-muted); margin-bottom: var(--cf-space-4); font-style: italic;">
+        Warm parchment base. Paper in tone, not texture. Accents appear only where information-bearing: constraint, hypothesis, or confirmation.
+      </p>
+    </div>
+
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F5F0E8;"></div>
+        <div class="swatch-info"><span class="swatch-name">paper</span><span class="swatch-value">#F5F0E8</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#EDE8DC;"></div>
+        <div class="swatch-info"><span class="swatch-name">surface-1</span><span class="swatch-value">#EDE8DC</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E4DDD0;"></div>
+        <div class="swatch-info"><span class="swatch-name">surface-2</span><span class="swatch-value">#E4DDD0</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#D8D0C4;"></div>
+        <div class="swatch-info"><span class="swatch-name">surface-3</span><span class="swatch-value">#D8D0C4</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#B8AFA0;"></div>
+        <div class="swatch-info"><span class="swatch-name">ghost</span><span class="swatch-value">#B8AFA0</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#8A8070;"></div>
+        <div class="swatch-info"><span class="swatch-name">ink-muted</span><span class="swatch-value">#8A8070</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4A4540;"></div>
+        <div class="swatch-info"><span class="swatch-name">ink-secondary</span><span class="swatch-value">#4A4540</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1A1612;"></div>
+        <div class="swatch-info"><span class="swatch-name">ink-primary</span><span class="swatch-value">#1A1612</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#8B4513;"></div>
+        <div class="swatch-info"><span class="swatch-name">rust — constraint</span><span class="swatch-value">#8B4513</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#2E4057;"></div>
+        <div class="swatch-info"><span class="swatch-name">navy — hypothesis</span><span class="swatch-value">#2E4057</span></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#3D5A3E;"></div>
+        <div class="swatch-info"><span class="swatch-name">verdant — validated</span><span class="swatch-value">#3D5A3E</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== 3. TYPOGRAPHY ======== -->
+  <div class="reference-section">
+    <div class="reference-label">03 — Typography</div>
+
+    <div class="type-specimen">
+
+      <div class="type-row">
+        <div class="type-meta">
+          Playfair Display<br>
+          Display / Headers<br>
+          400 / 500 / 600
+        </div>
+        <div>
+          <div style="font-family: var(--cf-font-display); font-size: var(--cf-text-xl); font-weight: 500; color: var(--cf-ink-primary); line-height: 1.3;">Analysis Scope</div>
+          <div style="font-family: var(--cf-font-display); font-size: var(--cf-text-lg); font-weight: 400; color: var(--cf-ink-secondary); font-style: italic; margin-top: 4px;">Assumption surfaced in argument structure</div>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          Spectral<br>
+          Body / Reasoning<br>
+          300 / 400 / 500
+        </div>
+        <div>
+          <p style="font-family: var(--cf-font-body); font-size: var(--cf-text-base); color: var(--cf-ink-secondary); line-height: 1.75; max-width: 540px;">
+            In environments where AI amplifies noise, ambiguity, and adversarial behavior, the cost of identifying risk rises faster than the cost of executing mistakes. Every output is inspectable. Every assumption can be traced. Every conclusion remains human-owned.
+          </p>
+        </div>
+      </div>
+
+      <div class="type-row">
+        <div class="type-meta">
+          JetBrains Mono<br>
+          Labels / Taxonomy<br>
+          300 / 400 / 500
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-muted); letter-spacing: 0.1em; text-transform: uppercase;">Constraint set</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-rust); letter-spacing: 0.08em; text-transform: uppercase;">Assumption surfaced</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-navy); letter-spacing: 0.08em; text-transform: uppercase;">Hypothesis — contested</div>
+          <div style="font-family: var(--cf-font-mono); font-size: 11px; color: var(--cf-ink-ghost); letter-spacing: 0.12em;">CF-2026-02 · session-a4f9</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======== 4. COMPONENTS ======== -->
+  <div class="reference-section">
+    <div class="reference-label">04 — UI Components</div>
+
+    <div class="components-group">
+
+      <!-- Tags -->
+      <div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-muted); margin-bottom: var(--cf-space-3);">State tags</div>
+        <div class="components-row">
+          <span class="cf-tag neutral">Structural</span>
+          <span class="cf-tag constraint">Constraint active</span>
+          <span class="cf-tag hypothesis">Hypothesis</span>
+          <span class="cf-tag validated">Validated</span>
+        </div>
+      </div>
+
+      <div class="cf-divider"></div>
+
+      <!-- Buttons -->
+      <div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-muted); margin-bottom: var(--cf-space-3);">Controls</div>
+        <div class="components-row">
+          <button class="cf-btn primary">Begin analysis</button>
+          <button class="cf-btn secondary">Inject constraint</button>
+          <button class="cf-btn ghost">Review trace</button>
+        </div>
+      </div>
+
+      <div class="cf-divider"></div>
+
+      <!-- Annotations -->
+      <div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-muted); margin-bottom: var(--cf-space-3);">Annotations</div>
+        <div style="display: flex; flex-direction: column; gap: var(--cf-space-3); max-width: 560px;">
+          <div class="cf-annotation assumption">
+            <span class="annotation-type">Assumption</span>
+            <span>The actor has access to execution infrastructure before the constraint window closes.</span>
+          </div>
+          <div class="cf-annotation constraint-note">
+            <span class="annotation-type">Constraint</span>
+            <span>Jurisdictional ambiguity present. Stricter interpretation required before proceeding.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cf-divider"></div>
+
+      <!-- Input -->
+      <div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-muted); margin-bottom: var(--cf-space-3);">Input field</div>
+        <div style="max-width: 480px;">
+          <label class="cf-input-label">Research scope</label>
+          <textarea class="cf-input" rows="3" placeholder="Describe the system, the decision context, and what you need to understand before acting…"></textarea>
+        </div>
+      </div>
+
+      <div class="cf-divider"></div>
+
+      <!-- Confidence indicators -->
+      <div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-muted); margin-bottom: var(--cf-space-3);">Confidence bounds</div>
+        <div style="display: flex; flex-direction: column; gap: var(--cf-space-4); max-width: 360px;">
+          <div class="cf-confidence">
+            <div class="cf-confidence-header">
+              <span class="cf-confidence-label">Source reliability</span>
+              <span class="cf-confidence-value">0.82</span>
+            </div>
+            <div class="cf-confidence-track"><div class="cf-confidence-fill" style="width:82%"></div></div>
+          </div>
+          <div class="cf-confidence">
+            <div class="cf-confidence-header">
+              <span class="cf-confidence-label">Internal consistency</span>
+              <span class="cf-confidence-value">contested</span>
+            </div>
+            <div class="cf-confidence-track"><div class="cf-confidence-fill contested" style="width:38%"></div></div>
+          </div>
+          <div class="cf-confidence">
+            <div class="cf-confidence-header">
+              <span class="cf-confidence-label">Simulation coverage</span>
+              <span class="cf-confidence-value">hypothesis</span>
+            </div>
+            <div class="cf-confidence-track"><div class="cf-confidence-fill hypothesis" style="width:61%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======== 5. INTERFACE MOCKUP ======== -->
+  <div class="reference-section">
+    <div class="reference-label">05 — Three-Column Instrument Panel</div>
+
+    <p style="font-size: var(--cf-text-sm); color: var(--cf-ink-muted); font-style: italic; margin-bottom: var(--cf-space-5); max-width: 560px;">
+      Left: declared inputs and active constraints. Center: primary reasoning surface. Right: provenance trace. The human sees what went in, what came out, and where it came from — simultaneously.
+    </p>
+
+    <div class="mockup-shell">
+
+      <!-- Top bar -->
+      <div class="mockup-topbar">
+        <div class="mockup-topbar-left">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <svg width="18" height="18" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="22" stroke="#1A1612" stroke-width="1.5"/>
+              <circle cx="28" cy="28" r="8" stroke="#1A1612" stroke-width="1.5"/>
+              <line x1="28" y1="2" x2="28" y2="18" stroke="#1A1612" stroke-width="1.5"/>
+              <line x1="28" y1="38" x2="28" y2="54" stroke="#1A1612" stroke-width="1.5"/>
+              <line x1="2" y1="28" x2="18" y2="28" stroke="#1A1612" stroke-width="1.5"/>
+              <line x1="38" y1="28" x2="54" y2="28" stroke="#1A1612" stroke-width="1.5"/>
+              <circle cx="28" cy="28" r="2" fill="#8B4513"/>
+            </svg>
+            <span style="font-family: var(--cf-font-display); font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--cf-ink-primary);">Context&#8209;Forge</span>
+          </div>
+          <div class="mockup-session-id">session · cf-a4f9b2 · 2026-02-19</div>
+        </div>
+        <div class="mockup-topbar-nav">
+          <div class="mockup-nav-item active">Research</div>
+          <div class="mockup-nav-item">Simulate</div>
+          <div class="mockup-nav-item">Constraints</div>
+          <div class="mockup-nav-item">Trace</div>
+        </div>
+        <div class="mockup-topbar-right">
+          <div class="status-dot"></div>
+          <span class="status-label">ready</span>
+        </div>
+      </div>
+
+      <!-- Three columns -->
+      <div class="mockup-body">
+
+        <!-- Left: Inputs + Constraints -->
+        <div class="mockup-left">
+
+          <div>
+            <div class="panel-section-label">Research scope</div>
+            <div class="input-item">
+              Failure modes in DeFi custody architectures where encryption is misread as non-custody.
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-section-label">Active constraints</div>
+            <div class="constraint-item">
+              <span class="constraint-item-label">Jurisdiction</span>
+              <span class="constraint-item-value">US / SEC framework applicable</span>
+            </div>
+            <div class="constraint-item">
+              <span class="constraint-item-label">Scope limit</span>
+              <span class="constraint-item-value">Exclude UX / adoption analysis</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-section-label">Analysis scope</div>
+            <div class="scope-item"><span class="scope-bullet"></span>Key management architecture</div>
+            <div class="scope-item"><span class="scope-bullet"></span>Server-side decryption paths</div>
+            <div class="scope-item"><span class="scope-bullet"></span>Custodial definition under FinCEN</div>
+            <div class="scope-item"><span class="scope-bullet"></span>Correction cost if architecture ships</div>
+          </div>
+
+        </div>
+
+        <!-- Center: Reasoning surface -->
+        <div class="mockup-center">
+
+          <div class="reasoning-block">
+            <div class="reasoning-block-header">
+              <span class="cf-tag neutral" style="font-size:10px;">Structural analysis</span>
+            </div>
+            <div class="reasoning-block-title">Custody invariant violation</div>
+            <div class="reasoning-body">
+              <p>
+                The architecture routes key decryption through a server-side service before signing. Regardless of the encryption mechanism applied at rest, this constitutes custody under the FinCEN definition: the system
+                <span class="assumption-inline">has the technical ability to execute transactions on behalf of the user</span>
+                without requiring user-side key material at signing time.
+              </p>
+              <p>
+                Encryption at rest is a security property, not a custody property. The two are frequently conflated in LLM-generated architecture proposals, where plausible-sounding language about "encryption" is allowed to stand in for the structural invariant it does not actually enforce.
+              </p>
+            </div>
+          </div>
+
+          <div class="simulation-branch">
+            <div class="simulation-branch-label">Hypothesis — adversarial path</div>
+            <div class="simulation-branch-content">
+              If a regulatory examination occurs post-launch, the architecture as documented would be classified as a Money Services Business under 31 CFR 1022. The correction cost at that point — unwinding server-side key access after user onboarding — is functionally unbounded.
+            </div>
+          </div>
+
+          <div class="reasoning-block">
+            <div class="reasoning-block-header">
+              <span class="cf-tag constraint" style="font-size:10px;">Constraint active</span>
+            </div>
+            <div class="reasoning-block-title">Correction cost analysis</div>
+            <div class="reasoning-body">
+              <p>
+                Under the Law of Energetic Correction: once users have onboarded under the false non-custody assumption, E_correction exceeds E_propagation by approximately an order of magnitude. The system will resist correction structurally — not through malice, but through accumulated surface area.
+              </p>
+            </div>
+          </div>
+
+          <div class="cf-annotation assumption">
+            <span class="annotation-type">Assumption</span>
+            <span>Founders understand the invariant distinction and are acting on plausible architecture rather than deliberate misrepresentation.</span>
+          </div>
+
+        </div>
+
+        <!-- Right: Provenance -->
+        <div class="mockup-right">
+
+          <div>
+            <div class="panel-section-label">Decision trace</div>
+
+            <div class="trace-entry">
+              <span class="trace-type">Confidence</span>
+              <span class="trace-value">0.91 — structural claim, FinCEN definition is explicit</span>
+            </div>
+
+            <div class="trace-entry">
+              <span class="trace-type">Assumption</span>
+              <span class="trace-value hypothesis">Good faith architecture — not yet verified</span>
+            </div>
+
+            <div class="trace-entry">
+              <span class="trace-type">Constraint applied</span>
+              <span class="trace-value contested">US jurisdiction only — international paths excluded</span>
+            </div>
+
+            <div class="trace-entry">
+              <span class="trace-type">Sources</span>
+              <span class="trace-value">FinCEN 31 CFR 1022 · SEC SAB 121 · architecture documentation provided</span>
+            </div>
+
+            <div class="trace-entry">
+              <span class="trace-type">Simulation basis</span>
+              <span class="trace-value hypothesis">Regulatory examination scenario — 3 prior cases reviewed</span>
+            </div>
+
+            <div class="trace-entry">
+              <span class="trace-type">Human authority</span>
+              <span class="trace-value">Decision not yet exercised. Output is advisory.</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Input bar -->
+      <div style="border-top: var(--cf-rule); background: var(--cf-surface-1); padding: var(--cf-space-3) var(--cf-space-5); display:flex; gap: var(--cf-space-3); align-items: flex-end;">
+        <textarea class="mockup-input-field" placeholder="Extend analysis, inject a constraint, or request a simulation branch…" rows="3"></textarea>
+        <div class="mockup-input-actions">
+          <button class="cf-btn secondary" style="font-size:10px; padding: 4px 10px;">+ Constraint</button>
+          <button class="cf-btn primary" style="font-size:10px; padding: 4px 10px;">Analyze →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======== 6. MOTION ======== -->
+  <div class="reference-section">
+    <div class="reference-label">06 — Motion Language</div>
+
+    <div class="motion-examples">
+
+      <div class="motion-card">
+        <div class="motion-card-title">Output render</div>
+        <div class="motion-card-spec">Text renders line-by-line at reading pace. Slow typewriter — printer speed, not chatbot speed. Communicates deliberate output, not instant generation.</div>
+        <div class="motion-card-example">
+          <div class="typewriter-demo">Assumption surfaced in structure.</div>
+        </div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-ghost);">~28 chars/sec · no easing</div>
+      </div>
+
+      <div class="motion-card">
+        <div class="motion-card-title">State transition</div>
+        <div class="motion-card-spec">Panel state changes cross-fade at 250ms. No spring, no bounce. One state to another — clear, settled.</div>
+        <div class="motion-card-example">
+          <div class="state-demo"></div>
+        </div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-ghost);">250ms ease · cross-fade</div>
+      </div>
+
+      <div class="motion-card">
+        <div class="motion-card-title">Content reveal</div>
+        <div class="motion-card-spec">New reasoning blocks fade in at 150–400ms. Staggered by block, not by character. The structure arrives, then fills.</div>
+        <div class="motion-card-example">
+          <div class="fade-demo"></div>
+        </div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-ghost);">150ms–400ms · opacity only</div>
+      </div>
+
+    </div>
+
+    <div style="margin-top: var(--cf-space-4); padding: var(--cf-space-4); background: var(--cf-surface-1); border-radius: var(--cf-radius-base); border: var(--cf-rule);">
+      <p style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: var(--cf-space-2);">Motion rule</p>
+      <p style="font-size: var(--cf-text-sm); color: var(--cf-ink-secondary); font-style: italic;">Motion is functional, never decorative. No hover animations. No micro-interactions for delight. Borders highlight on focus. State changes communicate — they do not perform.</p>
+    </div>
+  </div>
+
+  <!-- ======== 7. VOICE ======== -->
+  <div class="reference-section">
+    <div class="reference-label">07 — Voice &amp; Tone</div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--cf-space-6);">
+
+      <div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-verdant); letter-spacing: 0.08em; margin-bottom: var(--cf-space-3);">Use</div>
+        <div style="display: flex; flex-direction: column; gap: var(--cf-space-2);">
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-secondary); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-verdant-soft); border-left: 2px solid var(--cf-verdant); border-radius: 0 2px 2px 0;">Assumption surfaced</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-secondary); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-verdant-soft); border-left: 2px solid var(--cf-verdant); border-radius: 0 2px 2px 0;">Constraint active</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-secondary); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-verdant-soft); border-left: 2px solid var(--cf-verdant); border-radius: 0 2px 2px 0;">Confidence: bounded / uncertain / contested</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-secondary); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-verdant-soft); border-left: 2px solid var(--cf-verdant); border-radius: 0 2px 2px 0;">Output is advisory. Decision not yet exercised.</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-secondary); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-verdant-soft); border-left: 2px solid var(--cf-verdant); border-radius: 0 2px 2px 0;">Refusal: jurisdictional ambiguity</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-rust); letter-spacing: 0.08em; margin-bottom: var(--cf-space-3);">Avoid</div>
+        <div style="display: flex; flex-direction: column; gap: var(--cf-space-2);">
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-muted); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-rust-soft); border-left: 2px solid var(--cf-rust); border-radius: 0 2px 2px 0; text-decoration: line-through;">How can I help you today?</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-muted); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-rust-soft); border-left: 2px solid var(--cf-rust); border-radius: 0 2px 2px 0; text-decoration: line-through;">I noticed something interesting here!</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-muted); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-rust-soft); border-left: 2px solid var(--cf-rust); border-radius: 0 2px 2px 0; text-decoration: line-through;">Great question! Let me think through this…</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-muted); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-rust-soft); border-left: 2px solid var(--cf-rust); border-radius: 0 2px 2px 0; text-decoration: line-through;">I can't help with that</div>
+          <div style="font-family: var(--cf-font-mono); font-size: var(--cf-text-sm); color: var(--cf-ink-muted); padding: var(--cf-space-2) var(--cf-space-3); background: var(--cf-rust-soft); border-left: 2px solid var(--cf-rust); border-radius: 0 2px 2px 0; text-decoration: line-through;">Analysis complete!</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="padding-top: var(--cf-space-6); display: flex; justify-content: space-between; align-items: center;">
+    <div style="display:flex; align-items:center; gap: 10px;">
+      <svg width="14" height="14" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="28" cy="28" r="22" stroke="#B8AFA0" stroke-width="1.5"/>
+        <circle cx="28" cy="28" r="8" stroke="#B8AFA0" stroke-width="1.5"/>
+        <line x1="28" y1="2" x2="28" y2="18" stroke="#B8AFA0" stroke-width="1.5"/>
+        <line x1="28" y1="38" x2="28" y2="54" stroke="#B8AFA0" stroke-width="1.5"/>
+        <line x1="2" y1="28" x2="18" y2="28" stroke="#B8AFA0" stroke-width="1.5"/>
+        <line x1="38" y1="28" x2="54" y2="28" stroke="#B8AFA0" stroke-width="1.5"/>
+        <circle cx="28" cy="28" r="1.5" fill="#8B4513"/>
+      </svg>
+      <span style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-ghost);">Context-Forge · PlainSight Labs · Brand Identity Reference v0.1</span>
+    </div>
+    <span style="font-family: var(--cf-font-mono); font-size: var(--cf-text-xs); color: var(--cf-ink-ghost);">Internal · Not for distribution</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Implicit Label style: Spectral Regular, CfInkPrimary, 16pt -->
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource CfInkPrimary}" />
+        <Setter Property="FontFamily" Value="CfBody" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <!-- Implicit Button style: CfMono, CfInkPrimary background, CfPaper text -->
+    <Style TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource CfInkPrimary}" />
+        <Setter Property="TextColor" Value="{StaticResource CfPaper}" />
+        <Setter Property="FontFamily" Value="CfMono" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="CharacterSpacing" Value="1" />
+    </Style>
+
+    <!-- Implicit Editor style: CfBody, CfSurface2 background, 13pt -->
+    <Style TargetType="Editor">
+        <Setter Property="BackgroundColor" Value="{StaticResource CfSurface2}" />
+        <Setter Property="TextColor" Value="{StaticResource CfInkPrimary}" />
+        <Setter Property="FontFamily" Value="CfBody" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource CfInkGhost}" />
+    </Style>
+
+</ResourceDictionary>

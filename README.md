@@ -20,51 +20,50 @@ See [docs/architecture.md](docs/architecture.md) for integration details.
 
 ## Build Requirements
 
-- **.NET SDK 9.0** or later (LTS recommended)
+- **.NET SDK 9.0** (`global.json` pins the version; install from [dot.net](https://dotnet.microsoft.com/download))
 - **.NET MAUI workload**:
   ```bash
   dotnet workload install maui
   ```
 - **Platform-specific SDKs**:
   - Windows: Windows 10 SDK (10.0.19041.0 or later)
-  - macOS: Xcode 15+ with macOS SDK
+  - macOS: Xcode 16+ — run `xcodebuild -runFirstLaunch` once after a fresh Xcode install
 
 ## Building
 
-### Restore dependencies
-
-```bash
-dotnet restore
-```
-
-### Build
-
-```bash
-dotnet build src/ContextForge.UI/ContextForge.UI.csproj -c Release
-```
-
-### Run
-
-```bash
-dotnet run --project src/ContextForge.UI/ContextForge.UI.csproj
-```
-
-## Platform Notes
-
-### Windows
-
-Build and run from PowerShell or Command Prompt:
-
-```powershell
-dotnet run --project src/ContextForge.UI/ContextForge.UI.csproj -f net9.0-windows10.0.19041.0
-```
+The project targets both `net9.0-maccatalyst` and `net9.0-windows`. On macOS the Windows TFM must be excluded explicitly.
 
 ### macOS
 
-Build and run from Terminal:
+```bash
+dotnet build src/ContextForge.UI/ContextForge.UI.csproj \
+  -p:TargetFrameworks=net9.0-maccatalyst \
+  -c Debug
+```
+
+### Windows
+
+```powershell
+dotnet build src/ContextForge.UI/ContextForge.UI.csproj `
+  -p:TargetFrameworks=net9.0-windows10.0.19041.0 `
+  -c Debug
+```
+
+## Running
+
+Mac Catalyst apps must be launched as an `.app` bundle — `dotnet run` does not produce a runnable result for this target.
+
+### macOS
 
 ```bash
-dotnet run --project src/ContextForge.UI/ContextForge.UI.csproj -f net9.0-maccatalyst
+open src/ContextForge.UI/bin/Debug/net9.0-maccatalyst/maccatalyst-arm64/ContextForge.UI.app
+```
+
+### Windows
+
+```powershell
+dotnet run --project src/ContextForge.UI/ContextForge.UI.csproj `
+  -f net9.0-windows10.0.19041.0
 ```
 
 ## Native Interop
