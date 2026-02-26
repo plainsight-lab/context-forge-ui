@@ -1,0 +1,575 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svg="clr-namespace:Avalonia.Svg.Skia;assembly=Svg.Controls.Skia.Avalonia"
+        x:Class="ContextForge.UI.MainWindow"
+        Title="Context-Forge"
+        Width="1280"
+        Height="800"
+        MinWidth="1024"
+        MinHeight="640"
+        Background="{StaticResource CfPaperBrush}"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="SystemChrome"
+        ExtendClientAreaTitleBarHeightHint="52">
+
+    <!-- Status dot pulse: opacity 1.0 → 0.35 → 1.0 over 2.5s, sine easing, infinite.
+         Motion is functional — communicates system liveness, not decoration. -->
+    <Window.Styles>
+        <Style Selector="Ellipse.StatusDot">
+            <Style.Animations>
+                <Animation Duration="0:0:2.5" IterationCount="Infinite" Easing="SineEaseInOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="1.0" />
+                    </KeyFrame>
+                    <KeyFrame Cue="50%">
+                        <Setter Property="Opacity" Value="0.35" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1.0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </Window.Styles>
+
+    <!-- Three rows: nav bar (52) | main content (*) | input bar (Auto) -->
+    <!-- Row 0 renders into the 52px decoration area.
+         macOS traffic lights are fixed at y≈14px (platform constraint, unaddressable without ObjC).
+         52px bar centers our content at y=26, providing adequate visual separation from the lights.
+         Identity left-padded 80px to clear traffic lights (~70px from left edge). -->
+    <Grid RowDefinitions="52,*,Auto">
+
+        <!-- ═══════════════════════════════════════════════════════
+             ROW 0 — NAV BAR
+             Left: identity. Center: nav tabs. Right: status dot + label.
+             Background: CfSurface1, bottom border: CfInkGhost 1px.
+             ═══════════════════════════════════════════════════════ -->
+        <Grid Grid.Row="0"
+              Background="{StaticResource CfSurface1Brush}"
+              ColumnDefinitions="Auto,*,Auto">
+
+            <!-- Left: identity — symbol | wordmark | session ID
+                 80px left margin clears macOS traffic lights (approx 70px from left edge). -->
+            <StackPanel Grid.Column="0"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Spacing="8"
+                        Margin="80,0,0,0">
+                <Image Source="{svg:SvgImage /Assets/Images/cf_symbol.svg}"
+                       Width="18" Height="18"
+                       VerticalAlignment="Center" />
+                <TextBlock Text="Context&#x2011;Forge"
+                           FontFamily="avares://Context-Forge/Assets/Fonts#Playfair Display"
+                           FontWeight="Medium"
+                           FontSize="15"
+                           Foreground="{StaticResource CfInkPrimaryBrush}"
+                           VerticalAlignment="Center" />
+                <TextBlock Text="session · cf-a4f9b2 · 2026-02-19"
+                           FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                           FontSize="11"
+                           Foreground="{StaticResource CfInkMutedBrush}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Center: nav tabs — Research (active) | Simulate | Constraints | Trace
+                 HorizontalAlignment="Center" places them at the column midpoint. -->
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="2">
+                <Border Background="{StaticResource CfSurface2Brush}"
+                        BorderThickness="0"
+                        CornerRadius="2"
+                        Height="32"
+                        Padding="8,0">
+                    <TextBlock Text="Research"
+                               FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                               FontSize="11"
+                               Foreground="{StaticResource CfInkSecondaryBrush}"
+                               VerticalAlignment="Center" />
+                </Border>
+                <Border Background="Transparent"
+                        BorderThickness="0"
+                        Height="32"
+                        Padding="8,0">
+                    <TextBlock Text="Simulate"
+                               FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                               FontSize="11"
+                               Foreground="{StaticResource CfInkMutedBrush}"
+                               VerticalAlignment="Center" />
+                </Border>
+                <Border Background="Transparent"
+                        BorderThickness="0"
+                        Height="32"
+                        Padding="8,0">
+                    <TextBlock Text="Constraints"
+                               FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                               FontSize="11"
+                               Foreground="{StaticResource CfInkMutedBrush}"
+                               VerticalAlignment="Center" />
+                </Border>
+                <Border Background="Transparent"
+                        BorderThickness="0"
+                        Height="32"
+                        Padding="8,0">
+                    <TextBlock Text="Trace"
+                               FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                               FontSize="11"
+                               Foreground="{StaticResource CfInkMutedBrush}"
+                               VerticalAlignment="Center" />
+                </Border>
+            </StackPanel>
+
+            <!-- Right: status dot + label
+                 6px verdant ellipse with opacity pulse (Classes="StatusDot").
+                 "ready" label in JetBrains Mono muted. -->
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Right"
+                        Spacing="6"
+                        Margin="0,0,16,0">
+                <Ellipse Classes="StatusDot"
+                         Width="6" Height="6"
+                         Fill="{StaticResource CfVerdantBrush}"
+                         VerticalAlignment="Center" />
+                <TextBlock Text="ready"
+                           FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                           FontSize="11"
+                           Foreground="{StaticResource CfInkMutedBrush}"
+                           LetterSpacing="1"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Bottom border (1px ghost line) -->
+            <Rectangle Grid.Column="0" Grid.ColumnSpan="3"
+                       Height="1"
+                       Fill="{StaticResource CfInkGhostBrush}"
+                       VerticalAlignment="Bottom" />
+        </Grid>
+
+        <!-- ═══════════════════════════════════════════════════════
+             ROW 1 — THREE-COLUMN INSTRUMENT PANEL
+             Columns: 240 | 1 | * | 1 | 220
+             ═══════════════════════════════════════════════════════ -->
+        <Grid Grid.Row="1" ColumnDefinitions="240,1,*,1,220">
+
+            <!-- ── COL 0: LEFT PANEL — Inputs / Constraints ── -->
+            <ScrollViewer Grid.Column="0" Background="{StaticResource CfSurface1Brush}">
+                <StackPanel Margin="12" Spacing="16">
+
+                    <!-- Research scope section -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="RESEARCH SCOPE"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                                   FontSize="11"
+                                   FontWeight="Normal"
+                                   Foreground="{StaticResource CfInkMutedBrush}"
+                                   LetterSpacing="1.1" />
+                        <Rectangle Height="1" Fill="{StaticResource CfInkGhostBrush}" HorizontalAlignment="Stretch" />
+                        <TextBlock Text="Failure modes in DeFi custody architectures where encryption is misread as non-custody."
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral"
+                                   FontStyle="Italic"
+                                   FontSize="13"
+                                   Foreground="{StaticResource CfInkSecondaryBrush}"
+                                   LineHeight="20"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <!-- Active constraints section -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="ACTIVE CONSTRAINTS"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                                   FontSize="11"
+                                   FontWeight="Normal"
+                                   Foreground="{StaticResource CfInkMutedBrush}"
+                                   LetterSpacing="1.1" />
+                        <Rectangle Height="1" Fill="{StaticResource CfInkGhostBrush}" HorizontalAlignment="Stretch" />
+
+                        <!-- Constraint item: Jurisdiction — rust left-border pattern -->
+                        <Grid ColumnDefinitions="2,*">
+                            <Rectangle Grid.Column="0"
+                                       Fill="{StaticResource CfRustBrush}"
+                                       VerticalAlignment="Stretch" />
+                            <Border Grid.Column="1"
+                                    Padding="6,4"
+                                    Background="{StaticResource CfRustSoftBrush}">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="JURISDICTION"
+                                               FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                                               FontSize="11"
+                                               Foreground="{StaticResource CfRustBrush}"
+                                               LetterSpacing="1" />
+                                    <TextBlock Text="US / SEC framework applicable"
+                                               FontFamily="avares://Context-Forge/Assets/Fonts#Spectral"
+                                               FontSize="13"
+                                               Foreground="{StaticResource CfInkSecondaryBrush}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Constraint item: Scope limit -->
+                        <Grid ColumnDefinitions="2,*">
+                            <Rectangle Grid.Column="0"
+                                       Fill="{StaticResource CfRustBrush}"
+                                       VerticalAlignment="Stretch" />
+                            <Border Grid.Column="1"
+                                    Padding="6,4"
+                                    Background="{StaticResource CfRustSoftBrush}">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="SCOPE LIMIT"
+                                               FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                                               FontSize="11"
+                                               Foreground="{StaticResource CfRustBrush}"
+                                               LetterSpacing="1" />
+                                    <TextBlock Text="Exclude UX / adoption analysis"
+                                               FontFamily="avares://Context-Forge/Assets/Fonts#Spectral"
+                                               FontSize="13"
+                                               Foreground="{StaticResource CfInkSecondaryBrush}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Analysis scope section — bulleted items -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="ANALYSIS SCOPE"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                                   FontSize="11"
+                                   FontWeight="Normal"
+                                   Foreground="{StaticResource CfInkMutedBrush}"
+                                   LetterSpacing="1.1" />
+                        <Rectangle Height="1" Fill="{StaticResource CfInkGhostBrush}" HorizontalAlignment="Stretch" />
+
+                        <Grid ColumnDefinitions="12,*">
+                            <Ellipse Grid.Column="0"
+                                     Width="4" Height="4"
+                                     Fill="{StaticResource CfInkMutedBrush}"
+                                     VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="1"
+                                       Text="Key management architecture"
+                                       FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                       Foreground="{StaticResource CfInkSecondaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </Grid>
+                        <Rectangle Height="1" Fill="{StaticResource CfSurface3Brush}" HorizontalAlignment="Stretch" />
+
+                        <Grid ColumnDefinitions="12,*">
+                            <Ellipse Grid.Column="0"
+                                     Width="4" Height="4"
+                                     Fill="{StaticResource CfInkMutedBrush}"
+                                     VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="1"
+                                       Text="Server-side decryption paths"
+                                       FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                       Foreground="{StaticResource CfInkSecondaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </Grid>
+                        <Rectangle Height="1" Fill="{StaticResource CfSurface3Brush}" HorizontalAlignment="Stretch" />
+
+                        <Grid ColumnDefinitions="12,*">
+                            <Ellipse Grid.Column="0"
+                                     Width="4" Height="4"
+                                     Fill="{StaticResource CfInkMutedBrush}"
+                                     VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="1"
+                                       Text="Custodial definition under FinCEN"
+                                       FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                       Foreground="{StaticResource CfInkSecondaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </Grid>
+                        <Rectangle Height="1" Fill="{StaticResource CfSurface3Brush}" HorizontalAlignment="Stretch" />
+
+                        <Grid ColumnDefinitions="12,*">
+                            <Ellipse Grid.Column="0"
+                                     Width="4" Height="4"
+                                     Fill="{StaticResource CfInkMutedBrush}"
+                                     VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            <TextBlock Grid.Column="1"
+                                       Text="Correction cost if architecture ships"
+                                       FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                       Foreground="{StaticResource CfInkSecondaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </Grid>
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ── COL 1: SEPARATOR (1px ghost) ── -->
+            <Rectangle Grid.Column="1"
+                       Fill="{StaticResource CfInkGhostBrush}"
+                       VerticalAlignment="Stretch" />
+
+            <!-- ── COL 2: CENTER PANEL — Reasoning surface ── -->
+            <ScrollViewer Grid.Column="2">
+                <StackPanel Margin="24,20,24,20" Spacing="20">
+
+                    <!-- Reasoning block 1: Structural analysis -->
+                    <StackPanel Spacing="10">
+                        <!-- Tag chip: Structural analysis (neutral) -->
+                        <StackPanel Orientation="Horizontal">
+                            <Border BorderBrush="{StaticResource CfInkGhostBrush}"
+                                    BorderThickness="1"
+                                    Padding="6,2">
+                                <TextBlock Text="Structural analysis"
+                                           FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                                           FontSize="10"
+                                           Foreground="{StaticResource CfInkMutedBrush}"
+                                           LetterSpacing="1" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Text="Custody invariant violation"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Playfair Display"
+                                   FontWeight="Medium"
+                                   FontSize="22"
+                                   Foreground="{StaticResource CfInkPrimaryBrush}"
+                                   LineHeight="29"
+                                   TextWrapping="Wrap" />
+
+                        <TextBlock Text="The architecture routes key decryption through a server-side service before signing. Regardless of the encryption mechanism applied at rest, this constitutes custody under the FinCEN definition: the system has the technical ability to execute transactions on behalf of the user without requiring user-side key material at signing time."
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral"
+                                   FontSize="16"
+                                   Foreground="{StaticResource CfInkSecondaryBrush}"
+                                   LineHeight="28"
+                                   TextWrapping="Wrap" />
+
+                        <TextBlock Text="Encryption at rest is a security property, not a custody property. The two are frequently conflated in LLM-generated architecture proposals, where plausible-sounding language about &#x2018;encryption&#x2019; is allowed to stand in for the structural invariant it does not actually enforce."
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral"
+                                   FontSize="16"
+                                   Foreground="{StaticResource CfInkSecondaryBrush}"
+                                   LineHeight="28"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <!-- Simulation branch — navy left-border pattern -->
+                    <Grid ColumnDefinitions="2,*">
+                        <Rectangle Grid.Column="0"
+                                   Fill="{StaticResource CfNavyBrush}"
+                                   VerticalAlignment="Stretch" />
+                        <Border Grid.Column="1"
+                                Padding="12,8"
+                                Background="{StaticResource CfNavySoftBrush}">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="HYPOTHESIS — ADVERSARIAL PATH"
+                                           FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                                           FontSize="10"
+                                           Foreground="{StaticResource CfNavyBrush}"
+                                           LetterSpacing="1" />
+                                <TextBlock Text="If a regulatory examination occurs post-launch, the architecture as documented would be classified as a Money Services Business under 31 CFR 1022. The correction cost at that point — unwinding server-side key access after user onboarding — is functionally unbounded."
+                                           FontFamily="avares://Context-Forge/Assets/Fonts#Spectral"
+                                           FontStyle="Italic"
+                                           FontSize="13"
+                                           Foreground="{StaticResource CfInkSecondaryBrush}"
+                                           LineHeight="21"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Reasoning block 2: Constraint active -->
+                    <StackPanel Spacing="10">
+                        <!-- Tag chip: Constraint active (rust) -->
+                        <StackPanel Orientation="Horizontal">
+                            <Border BorderBrush="{StaticResource CfRustBrush}"
+                                    BorderThickness="1"
+                                    Background="{StaticResource CfRustSoftBrush}"
+                                    Padding="6,2">
+                                <TextBlock Text="Constraint active"
+                                           FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                                           FontSize="10"
+                                           Foreground="{StaticResource CfRustBrush}"
+                                           LetterSpacing="1" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Text="Correction cost analysis"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Playfair Display"
+                                   FontWeight="Medium"
+                                   FontSize="22"
+                                   Foreground="{StaticResource CfInkPrimaryBrush}"
+                                   LineHeight="29"
+                                   TextWrapping="Wrap" />
+
+                        <TextBlock Text="Under the Law of Energetic Correction: once users have onboarded under the false non-custody assumption, E_correction exceeds E_propagation by approximately an order of magnitude. The system will resist correction structurally — not through malice, but through accumulated surface area."
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral"
+                                   FontSize="16"
+                                   Foreground="{StaticResource CfInkSecondaryBrush}"
+                                   LineHeight="28"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <!-- Assumption annotation — navy left-border pattern -->
+                    <Grid ColumnDefinitions="2,*">
+                        <Rectangle Grid.Column="0"
+                                   Fill="{StaticResource CfNavyBrush}"
+                                   VerticalAlignment="Stretch" />
+                        <Border Grid.Column="1"
+                                Padding="12,8"
+                                Background="{StaticResource CfNavySoftBrush}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <TextBlock Grid.Column="0"
+                                           Text="ASSUMPTION"
+                                           FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                                           FontSize="10"
+                                           Foreground="{StaticResource CfNavyBrush}"
+                                           VerticalAlignment="Top"
+                                           LetterSpacing="1" />
+                                <TextBlock Grid.Column="1"
+                                           Text="Founders understand the invariant distinction and are acting on plausible architecture rather than deliberate misrepresentation."
+                                           FontFamily="avares://Context-Forge/Assets/Fonts#Spectral"
+                                           FontSize="13"
+                                           Foreground="{StaticResource CfInkSecondaryBrush}"
+                                           LineHeight="20"
+                                           TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ── COL 3: SEPARATOR (1px ghost) ── -->
+            <Rectangle Grid.Column="3"
+                       Fill="{StaticResource CfInkGhostBrush}"
+                       VerticalAlignment="Stretch" />
+
+            <!-- ── COL 4: RIGHT PANEL — Provenance / Decision trace ── -->
+            <ScrollViewer Grid.Column="4" Background="{StaticResource CfSurface1Brush}">
+                <StackPanel Margin="12" Spacing="12">
+
+                    <TextBlock Text="DECISION TRACE"
+                               FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono"
+                               FontSize="11"
+                               Foreground="{StaticResource CfInkMutedBrush}"
+                               LetterSpacing="1" />
+                    <Rectangle Height="1" Fill="{StaticResource CfInkGhostBrush}" HorizontalAlignment="Stretch" />
+
+                    <!-- Trace entry: Confidence -->
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="CONFIDENCE"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono" FontSize="10"
+                                   Foreground="{StaticResource CfInkMutedBrush}"
+                                   LetterSpacing="1" />
+                        <TextBlock Text="0.91 — structural claim, FinCEN definition is explicit"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                   Foreground="{StaticResource CfInkSecondaryBrush}"
+                                   LineHeight="20"
+                                   TextWrapping="Wrap" />
+                        <Rectangle Height="1" Fill="{StaticResource CfSurface3Brush}" HorizontalAlignment="Stretch" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <!-- Trace entry: Assumption (navy = hypothesis) -->
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="ASSUMPTION"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono" FontSize="10"
+                                   Foreground="{StaticResource CfInkMutedBrush}"
+                                   LetterSpacing="1" />
+                        <TextBlock Text="Good faith architecture — not yet verified"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                   Foreground="{StaticResource CfNavyBrush}"
+                                   LineHeight="20"
+                                   TextWrapping="Wrap" />
+                        <Rectangle Height="1" Fill="{StaticResource CfSurface3Brush}" HorizontalAlignment="Stretch" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <!-- Trace entry: Constraint applied (rust = contested) -->
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="CONSTRAINT APPLIED"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono" FontSize="10"
+                                   Foreground="{StaticResource CfInkMutedBrush}"
+                                   LetterSpacing="1" />
+                        <TextBlock Text="US jurisdiction only — international paths excluded"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                   Foreground="{StaticResource CfRustBrush}"
+                                   LineHeight="20"
+                                   TextWrapping="Wrap" />
+                        <Rectangle Height="1" Fill="{StaticResource CfSurface3Brush}" HorizontalAlignment="Stretch" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <!-- Trace entry: Sources -->
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="SOURCES"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono" FontSize="10"
+                                   Foreground="{StaticResource CfInkMutedBrush}"
+                                   LetterSpacing="1" />
+                        <TextBlock Text="FinCEN 31 CFR 1022 · SEC SAB 121 · architecture documentation provided"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                   Foreground="{StaticResource CfInkSecondaryBrush}"
+                                   LineHeight="20"
+                                   TextWrapping="Wrap" />
+                        <Rectangle Height="1" Fill="{StaticResource CfSurface3Brush}" HorizontalAlignment="Stretch" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <!-- Trace entry: Simulation basis (navy = hypothesis) -->
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="SIMULATION BASIS"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono" FontSize="10"
+                                   Foreground="{StaticResource CfInkMutedBrush}"
+                                   LetterSpacing="1" />
+                        <TextBlock Text="Regulatory examination scenario — 3 prior cases reviewed"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                   Foreground="{StaticResource CfNavyBrush}"
+                                   LineHeight="20"
+                                   TextWrapping="Wrap" />
+                        <Rectangle Height="1" Fill="{StaticResource CfSurface3Brush}" HorizontalAlignment="Stretch" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <!-- Trace entry: Human authority -->
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="HUMAN AUTHORITY"
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#JetBrains Mono" FontSize="10"
+                                   Foreground="{StaticResource CfInkMutedBrush}"
+                                   LetterSpacing="1" />
+                        <TextBlock Text="Decision not yet exercised. Output is advisory."
+                                   FontFamily="avares://Context-Forge/Assets/Fonts#Spectral" FontSize="13"
+                                   Foreground="{StaticResource CfInkSecondaryBrush}"
+                                   LineHeight="20"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+
+        </Grid>
+
+        <!-- ═══════════════════════════════════════════════════════
+             ROW 2 — INPUT BAR
+             Top border: CfInkGhost 1px, Background: CfSurface1
+             ═══════════════════════════════════════════════════════ -->
+        <StackPanel Grid.Row="2" Spacing="0">
+            <!-- Top separator -->
+            <Rectangle Height="1" Fill="{StaticResource CfInkGhostBrush}" HorizontalAlignment="Stretch" />
+
+            <Grid ColumnDefinitions="*,Auto"
+                  Background="{StaticResource CfSurface1Brush}"
+                  Margin="20,8,12,8"
+                  ColumnSpacing="10">
+
+                <TextBox Grid.Column="0"
+                         Watermark="Extend analysis, inject a constraint, or request a simulation branch…"
+                         MinHeight="72"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap" />
+
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Bottom"
+                            Spacing="6">
+                    <Button Content="+ Constraint"
+                            Background="Transparent"
+                            Foreground="{StaticResource CfInkSecondaryBrush}"
+                            BorderBrush="{StaticResource CfSurface3Brush}"
+                            BorderThickness="1" />
+                    <Button Content="Analyze &#x2192;" />
+                </StackPanel>
+
+            </Grid>
+        </StackPanel>
+
+    </Grid>
+
+</Window>

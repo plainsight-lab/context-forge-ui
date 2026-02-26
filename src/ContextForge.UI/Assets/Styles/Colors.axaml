@@ -1,0 +1,40 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ── Base surfaces ── -->
+    <Color x:Key="CfPaper">#F5F0E8</Color>
+    <Color x:Key="CfSurface1">#EDE8DC</Color>
+    <Color x:Key="CfSurface2">#E4DDD0</Color>
+    <Color x:Key="CfSurface3">#D8D0C4</Color>
+
+    <!-- ── Ink ── -->
+    <Color x:Key="CfInkPrimary">#1A1612</Color>
+    <Color x:Key="CfInkSecondary">#4A4540</Color>
+    <Color x:Key="CfInkMuted">#8A8070</Color>
+    <Color x:Key="CfInkGhost">#B8AFA0</Color>
+
+    <!-- ── Accents ── -->
+    <Color x:Key="CfRust">#8B4513</Color>
+    <Color x:Key="CfRustSoft">#55A0522D</Color>
+    <Color x:Key="CfNavy">#2E4057</Color>
+    <Color x:Key="CfNavySoft">#222E4057</Color>
+    <Color x:Key="CfVerdant">#3D5A3E</Color>
+    <Color x:Key="CfVerdantSoft">#223D5A3E</Color>
+
+    <!-- ── Brushes (Avalonia controls use Brush type for Background/Foreground/BorderBrush) ── -->
+    <SolidColorBrush x:Key="CfPaperBrush"         Color="{StaticResource CfPaper}" />
+    <SolidColorBrush x:Key="CfSurface1Brush"       Color="{StaticResource CfSurface1}" />
+    <SolidColorBrush x:Key="CfSurface2Brush"       Color="{StaticResource CfSurface2}" />
+    <SolidColorBrush x:Key="CfSurface3Brush"       Color="{StaticResource CfSurface3}" />
+    <SolidColorBrush x:Key="CfInkPrimaryBrush"     Color="{StaticResource CfInkPrimary}" />
+    <SolidColorBrush x:Key="CfInkSecondaryBrush"   Color="{StaticResource CfInkSecondary}" />
+    <SolidColorBrush x:Key="CfInkMutedBrush"       Color="{StaticResource CfInkMuted}" />
+    <SolidColorBrush x:Key="CfInkGhostBrush"       Color="{StaticResource CfInkGhost}" />
+    <SolidColorBrush x:Key="CfRustBrush"           Color="{StaticResource CfRust}" />
+    <SolidColorBrush x:Key="CfRustSoftBrush"       Color="{StaticResource CfRustSoft}" />
+    <SolidColorBrush x:Key="CfNavyBrush"           Color="{StaticResource CfNavy}" />
+    <SolidColorBrush x:Key="CfNavySoftBrush"       Color="{StaticResource CfNavySoft}" />
+    <SolidColorBrush x:Key="CfVerdantBrush"        Color="{StaticResource CfVerdant}" />
+    <SolidColorBrush x:Key="CfVerdantSoftBrush"    Color="{StaticResource CfVerdantSoft}" />
+
+</ResourceDictionary>

@@ -1,0 +1,29 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Implicit TextBlock: Spectral Regular, CfInkPrimary, 16pt -->
+    <Style Selector="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource CfInkPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="avares://Context-Forge/Assets/Fonts#Spectral" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <!-- Implicit Button: CfMono, CfInkPrimary background, CfPaper foreground -->
+    <Style Selector="Button">
+        <Setter Property="Background" Value="{DynamicResource CfInkPrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource CfPaperBrush}" />
+        <Setter Property="FontFamily" Value="avares://Context-Forge/Assets/Fonts#JetBrains Mono" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="Padding" Value="8,4" />
+    </Style>
+
+    <!-- Implicit TextBox: Spectral, CfSurface2 background, 13pt -->
+    <Style Selector="TextBox">
+        <Setter Property="Background" Value="{DynamicResource CfSurface2Brush}" />
+        <Setter Property="Foreground" Value="{DynamicResource CfInkPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="avares://Context-Forge/Assets/Fonts#Spectral" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+</Styles>

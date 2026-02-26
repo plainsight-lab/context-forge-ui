@@ -2,7 +2,7 @@
 
 ## Overview
 
-Context-Forge UI is a cross-platform .NET MAUI application that provides the user interface for Context-Forge. It communicates with the C++ substrate engine (Context-Forge Core) via a thin C ABI layer.
+Context-Forge UI is a cross-platform Avalonia 11 application that provides the user interface for Context-Forge. It communicates with the C++ substrate engine (Context-Forge Core) via a thin C ABI layer.
 
 ## Design Principles
 
@@ -40,12 +40,6 @@ UI targets Windows and macOS with identical functionality:
 
 ## Component Structure
 
-### UI Layer (.NET MAUI)
-
-- **Views**: XAML-based UI components
-- **ViewModels**: Data binding and UI logic
-- **Services**: Application-level services (file pickers, dialogs)
-
 ### Interop Layer (P/Invoke)
 
 - **ContextForge.Native**: Managed wrappers for C ABI
@@ -73,8 +67,21 @@ Future versions will add:
 - Staging workflow UI
 - Integration with Context-Forge Core APIs
 
+## UI Framework
+
+Context-Forge UI uses Avalonia 11 with `net9.0` (single TFM — no platform suffix). Avalonia renders via Skia on Metal (macOS) and Direct2D (Windows), bypassing UIKit and HWND completely. Window chrome is managed via Avalonia's `ExtendClientAreaToDecorationsHint` API — no ObjC runtime calls, no P/Invoke into AppKit.
+
+The `SimpleTheme` base theme is used rather than `Fluent`. Context-Forge uses a fully custom visual language; SimpleTheme provides correct baseline control templates without imposing Fluent's aesthetic.
+
+### UI Layer (Avalonia)
+
+- **Views**: AXAML-based UI components (`*.axaml`)
+- **ViewModels**: Data binding and UI logic
+- **Services**: Application-level services (file pickers, dialogs)
+- **Assets**: Fonts (TTF), images (SVG), and style resources (AXAML resource dictionaries)
+
 ## Non-Goals
 
 - **No web UI**: Desktop-only for now
 - **No mobile**: Focus on macOS and Windows desktop
-- **No Electron**: Native MAUI for performance and maintainability
+- **No Electron**: Native Avalonia for performance and maintainability

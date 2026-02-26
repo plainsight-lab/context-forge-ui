@@ -9,7 +9,7 @@
 
 Desktop interface for structured research, simulation, and constrained reasoning.
 
-Context-Forge UI is the .NET MAUI application for Context-Forge. It provides the instrument panel, reasoning surface, and constraint layer that make high-stakes analysis visible to the human operator.
+Context-Forge UI is the Avalonia 11 desktop application for Context-Forge. It provides the instrument panel, reasoning surface, and constraint layer that make high-stakes analysis visible to the human operator.
 
 It is designed to:
 - Present reasoning blocks, constraints, and simulation branches as inspectable, traceable artifacts
@@ -66,13 +66,14 @@ The UI layer is infrastructure, not a product trap. Proprietary extensions may b
 
 The system is layered around three explicit boundaries.
 
-### 1. UI Layer (.NET MAUI)
+### 1. UI Layer (Avalonia)
 
 Views, ViewModels, and application services.
 
-- XAML-based instrument panel with three-column layout
+- AXAML-based instrument panel with three-column layout
 - Data binding and UI state in ViewModels
 - Platform services (file pickers, dialogs) isolated to the Services layer
+- Renders via Skia on Metal (macOS) and Direct2D (Windows) — no UIKit, no HWND
 
 ---
 
@@ -116,15 +117,14 @@ No change reaches the source without explicit human review.
 ```text
 context-forge-ui/
 ├── src/ContextForge.UI/
-│   ├── Platforms/
-│   │   ├── MacCatalyst/    # Mac Catalyst shell, AppDelegate, Program
-│   │   └── Windows/        # Windows shell
-│   ├── Resources/
-│   │   ├── Fonts/          # Playfair Display, Spectral, JetBrains Mono (bundled)
+│   ├── Assets/
+│   │   ├── Fonts/          # Playfair Display, Spectral, JetBrains Mono (TTF, bundled)
 │   │   ├── Images/         # cf_symbol.svg — brand mark
-│   │   └── Styles/         # Colors.xaml (brand tokens), Styles.xaml
-│   ├── App.xaml            # Application definition
-│   └── MainPage.xaml       # Three-column instrument panel
+│   │   └── Styles/         # Colors.axaml (brand tokens), Styles.axaml (implicit styles)
+│   ├── App.axaml           # Application definition (theme, resource merge)
+│   ├── CfFonts.cs          # EmbeddedFontCollection registration
+│   ├── MainWindow.axaml    # Three-column instrument panel
+│   └── Program.cs          # Entry point (Avalonia AppBuilder)
 ├── interop/
 │   └── ContextForge.Native/  # P/Invoke bindings to Core C ABI (stub)
 ├── docs/                   # Architecture, brand guide, licensing
@@ -142,12 +142,12 @@ context-forge-ui/
 |---|---|---|
 | Three-column instrument panel | ✅ | Top bar, left / center / right panels, input bar |
 | Brand fonts | ✅ | Playfair Display, Spectral, JetBrains Mono bundled |
-| Color token system | ✅ | Full brand palette in `Colors.xaml` |
+| Color token system | ✅ | Full brand palette in `Colors.axaml` |
 | Constraint blocks (rust) | ✅ | Left panel sections + center inline annotations |
 | Hypothesis / simulation blocks (navy) | ✅ | Center reasoning surface |
 | Decision trace panel | ✅ | Right panel: confidence, sources, human authority |
-| Mac Catalyst target | ✅ | Builds and launches as `.app` bundle |
-| Windows target | ✅ | Builds and runs via `dotnet run` |
+| macOS target | ✅ | Avalonia desktop, `dotnet run` — no Xcode required |
+| Windows target | ✅ | Avalonia desktop, `dotnet run` |
 | Native interop (P/Invoke) | Stub | Labeled; no Core library linked; fails explicitly if called |
 | Live semantic engine | Not started | Requires Context-Forge Core |
 | File browser / editor views | Not started | Planned v0.2 |
@@ -174,58 +174,34 @@ This is a desktop instrument. It amplifies human judgment. It does not replace i
 ### Prerequisites
 
 - **.NET SDK 9.0** — version pinned via `global.json`; install from [dotnet.microsoft.com](https://dotnet.microsoft.com/download)
-- **.NET MAUI workload**:
-  ```bash
-  dotnet workload install maui
-  ```
-- **Platform SDKs**:
-  - macOS: Xcode 16+ — run `xcodebuild -runFirstLaunch` once after a fresh install
-  - Windows: Windows 10 SDK (10.0.19041.0 or later)
+
+No additional workloads required. Avalonia is a standard NuGet dependency — `dotnet restore` pulls everything needed.
 
 ### SDK Version Governance
 
-`global.json` pins the .NET SDK version. This guarantees a clean checkout builds with the same toolchain regardless of when or where the build runs. The MAUI workload version resolves deterministically from the pinned SDK.
+`global.json` pins the .NET SDK version. This guarantees a clean checkout builds with the same toolchain regardless of when or where the build runs.
 
 Do not modify `global.json` without an explicit version change intent declaration.
 
 ### Build Instructions
 
-#### macOS
-
 ```bash
-dotnet build src/ContextForge.UI/ContextForge.UI.csproj \
-  -p:TargetFrameworks=net9.0-maccatalyst \
-  -c Debug
+dotnet build src/ContextForge.UI/ContextForge.UI.csproj -c Debug
 ```
 
-#### Windows
-
-```powershell
-dotnet build src/ContextForge.UI/ContextForge.UI.csproj `
-  -p:TargetFrameworks=net9.0-windows10.0.19041.0 `
-  -c Debug
-```
-
-On macOS, always exclude the Windows TFM explicitly. The Windows target will not configure on a macOS host.
+This produces a single `net9.0` binary — no platform-specific TFM flags required.
 
 ---
 
 ## Running
 
-Mac Catalyst apps must be launched as an `.app` bundle — `dotnet run` does not produce a runnable result for this target.
-
-#### macOS
+Unlike MAUI Mac Catalyst targets, Avalonia desktop apps run directly via `dotnet run`. No `.app` bundle or Xcode is required for development.
 
 ```bash
-open src/ContextForge.UI/bin/Debug/net9.0-maccatalyst/maccatalyst-arm64/ContextForge.UI.app
+dotnet run --project src/ContextForge.UI/ContextForge.UI.csproj
 ```
 
-#### Windows
-
-```powershell
-dotnet run --project src/ContextForge.UI/ContextForge.UI.csproj `
-  -f net9.0-windows10.0.19041.0
-```
+This works identically on macOS and Windows.
 
 ---
 
@@ -251,10 +227,10 @@ The interface can surface LLM-generated reasoning blocks, but:
 
 - Three-column instrument panel (top bar, left/center/right, input bar)
 - Brand fonts bundled: Playfair Display, Spectral, JetBrains Mono
-- Color token system (`Colors.xaml`) — full brand palette
+- Color token system (`Colors.axaml`) — full brand palette
 - Constraint, hypothesis, and assumption block rendering
 - Decision trace panel (confidence, sources, simulation basis, human authority)
-- Mac Catalyst and Windows targets building and running
+- macOS and Windows targets building and running via `dotnet run`
 - Stub native interop layer (P/Invoke declarations; no Core dependency)
 - Documentation: architecture, brand guide, licensing
 

@@ -89,32 +89,32 @@ Three typefaces. Each has a defined role; they do not substitute for one another
 
 Serif. Used for section headers, reasoning block titles, wordmark.
 
-| Weight | CSS | MAUI alias | Use |
+| Weight | CSS | Avalonia AXAML | Use |
 |---|---|---|---|
-| Regular (400) | `font-weight: 400` | `CfDisplay` | Italic subheadings |
-| Medium (500) | `font-weight: 500` | `CfDisplayMedium` | Headers, wordmark |
-| Italic (400i) | `font-style: italic` | `CfDisplayItalic` | Subordinate display |
+| Regular (400) | `font-weight: 400` | `FontFamily="fonts:CfFonts#Playfair Display"` | Italic subheadings |
+| Medium (500) | `font-weight: 500` | `FontFamily="fonts:CfFonts#Playfair Display" FontWeight="Medium"` | Headers, wordmark |
+| Italic (400i) | `font-style: italic` | `FontFamily="fonts:CfFonts#Playfair Display" FontStyle="Italic"` | Subordinate display |
 
 ### Spectral — Body / Reasoning
 
 Serif. Used for all prose: reasoning output, annotations, input placeholders, tagline.
 
-| Weight | CSS | MAUI alias | Use |
+| Weight | CSS | Avalonia AXAML | Use |
 |---|---|---|---|
-| Light (300) | `font-weight: 300` | `CfBodyLight` | Long-form, reduced weight |
-| Regular (400) | `font-weight: 400` | `CfBody` | Primary body text |
-| Medium (500) | `font-weight: 500` | `CfBodyMedium` | Emphasis within body |
-| Italic (400i) | `font-style: italic` | `CfBodyItalic` | Tagline, annotations, callouts |
+| Light (300) | `font-weight: 300` | `FontFamily="fonts:CfFonts#Spectral" FontWeight="Light"` | Long-form, reduced weight |
+| Regular (400) | `font-weight: 400` | `FontFamily="fonts:CfFonts#Spectral"` | Primary body text |
+| Medium (500) | `font-weight: 500` | `FontFamily="fonts:CfFonts#Spectral" FontWeight="Medium"` | Emphasis within body |
+| Italic (400i) | `font-style: italic` | `FontFamily="fonts:CfFonts#Spectral" FontStyle="Italic"` | Tagline, annotations, callouts |
 
 ### JetBrains Mono — Labels / Taxonomy / UI Chrome
 
 Monospace. Used for all metadata, labels, section identifiers, session IDs, confidence values, button text, nav tabs.
 
-| Weight | CSS | MAUI alias | Use |
+| Weight | CSS | Avalonia AXAML | Use |
 |---|---|---|---|
-| Light (300) | `font-weight: 300` | `CfMonoLight` | Ghost/muted chrome |
-| Regular (400) | `font-weight: 400` | `CfMono` | Standard labels |
-| Medium (500) | `font-weight: 500` | `CfMonoMedium` | Active labels, buttons |
+| Light (300) | `font-weight: 300` | `FontFamily="fonts:CfFonts#JetBrains Mono" FontWeight="Light"` | Ghost/muted chrome |
+| Regular (400) | `font-weight: 400` | `FontFamily="fonts:CfFonts#JetBrains Mono"` | Standard labels |
+| Medium (500) | `font-weight: 500` | `FontFamily="fonts:CfFonts#JetBrains Mono" FontWeight="Medium"` | Active labels, buttons |
 
 ### Type scale
 
@@ -319,7 +319,7 @@ For direct use in CSS, XAML, or code.
 }
 ```
 
-### MAUI XAML colours (`Resources/Styles/Colors.xaml`)
+### Avalonia AXAML colours (`Assets/Styles/Colors.axaml`)
 
 ```xml
 <Color x:Key="CfPaper">#F5F0E8</Color>
@@ -336,4 +336,5 @@ For direct use in CSS, XAML, or code.
 <Color x:Key="CfNavySoft">#222E4057</Color>
 <Color x:Key="CfVerdant">#3D5A3E</Color>
 <Color x:Key="CfVerdantSoft">#223D5A3E</Color>
+<!-- Brush aliases: SolidColorBrush for each Color token (e.g. CfPaperBrush) -->
 ```

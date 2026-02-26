@@ -34,7 +34,7 @@ Proprietary distributions must:
 
 Proprietary UI extensions (e.g., custom views, integrations) may be distributed separately:
 
-- Extensions interact via public APIs or MAUI extensibility points
+- Extensions interact via public APIs or Avalonia extensibility points
 - Extensions may be proprietary
 - Extensions do not require modification of core UI source
 
@@ -59,6 +59,16 @@ The Context-Forge brand guide (`docs/brand-guide.md`) is licensed under:
 **Creative Commons Attribution 4.0 International (CC BY 4.0)**
 
 You may share and adapt it provided that proper attribution is given and modifications are clearly indicated. Note that the logo assets described within the brand guide are separately reserved as stated above — the CC BY 4.0 license covers the written documentation only, not the mark itself.
+
+## Third-Party Dependencies
+
+| Package | License | Role |
+|---|---|---|
+| `Avalonia` 11.3.x | MIT | Core UI framework |
+| `Avalonia.Desktop` 11.3.x | MIT | Desktop lifetime (Win/macOS) |
+| `Avalonia.Themes.Simple` 11.3.x | MIT | Minimal base control themes |
+
+All Avalonia packages are MIT licensed. MIT is fully compatible with Apache 2.0 for combined distribution.
 
 ## Rationale
 
